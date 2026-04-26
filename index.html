@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    
+    <title>Animacion CSS</title>
+</head>
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        margin-top: 50px;
+        background-image: url("https://www.shutterstock.com/image-photo/empty-boxing-ring-dark-arena-600nw-2692929993.jpg");
+        background-size: cover;
+        position: relative;
+    }
+   .padre {
+        width: 1990px;
+        height: 890px;
+        position: relative;
+    }
+    .p1 {
+        width: 100px;
+        height: 100px;
+        background-image: url("https://png.pngtree.com/png-clipart/20240608/original/pngtree-boxer-cartoon-in-action-pose-png-image_15272653.png");
+        background-size: cover;
+        background-position: center;
+        position: absolute;
+        top: 70%;
+        left: 30%;
+        opacity: 0;
+    }
+    .p2 {
+        width: 100px;
+        height: 100px;
+        background-image: url("https://cdn.pixabay.com/photo/2024/02/08/08/57/kickboxing-8560586_1280.png");
+        background-size: cover;
+        background-position: center;
+        position: absolute;
+        top: 70%;
+        left: 60%;
+        opacity: 0;
+    }
+    .g1 {
+        width: 100px;
+        height: 100px;
+        background-image: url("https://img.pikbest.com/origin/09/24/54/246pIkbEsTetP.png!sw800");
+        background-size: cover;
+        background-position: center;
+        position: absolute;
+        top: 30%;
+        left: 30%;
+        opacity: 0;
+    }
+    .g2 {
+        width: 100px;
+        height: 100px;
+        background-image: url("https://img.pikbest.com/origin/09/24/54/246pIkbEsTetP.png!sw800");
+        background-size: cover;
+        background-position: center;
+        position: absolute;
+        top: 30%;
+        left: 60%;
+        transform: scaleX(-1);
+        opacity: 0;
+    }
+    .msj {
+        position: absolute;
+        top: 30%;
+        left: 45%;
+        transform: translateX(-50%);
+        font-size: 48px;
+        color: white;
+        font-weight: bold;
+        text-shadow: 0px 0px 30px rgba(0, 132, 255, 0.771);
+        opacity: 0;
+    }
+    .padre:hover .p1 {
+            
+            animation-name: aparecer1;
+            animation-duration: 3s;
+            animation-timing-function: ease-out;
+            animation-fill-mode: forwards;
+        }
+    .padre:hover .p2 {
+            
+            animation-name: aparecer2;
+            animation-duration: 3s;
+            animation-timing-function: ease-out;
+            animation-fill-mode: forwards;
+        }
+    .padre:hover .p1 {
+            animation-iteration-count: infinite;
+            animation-name: aparecermov1;
+            animation-duration: 1s;
+            animation-timing-function: ease-out;
+            animation-fill-mode: forwards;
+        }
+    .padre:hover .p2 {
+            animation-iteration-count: infinite;
+            animation-name: aparecermov2;
+            animation-duration: 1s;
+            animation-timing-function: ease-out;
+            animation-fill-mode: forwards;
+        }
+    .padre:hover .g1 {
+            animation-iteration-count: infinite;
+            animation-name: mover1;
+            animation-duration: 6s;
+            animation-timing-function: ease-in-out;
+            animation-fill-mode: i
+        }  
+    .padre:hover .g2 {
+            animation-iteration-count: infinite;
+            animation-name: mover2;
+            animation-duration: 6s;
+            animation-timing-function: ease-out;
+            animation-fill-mode: forwards;
+        }  
+    .padre:hover .msj {
+        animation-iteration-count: infinite;
+            animation-name: mostrarmsj;
+            animation-duration: 6s;
+            animation-timing-function: ease-out;
+            animation-fill-mode: forwards;
+        }
+    .padre:active .p1 {
+        animation-name: ataca1;
+        animation-duration: 1s;
+        animation-timing-function: ease-out;
+        animation-fill-mode: forwards;
+        animation-iteration-count: 1;
+    }
+    .padre:active .p2 {
+        animation-name: ataca2;
+        animation-duration: 1s;
+        animation-timing-function: ease-out;
+        animation-fill-mode: forwards;
+        animation-iteration-count: 1;
+    }
+    @keyframes ataca1 {
+        0% {
+            opacity: 1;
+            transform: translate(0);
+        }
+        
+        100% {
+            opacity: 1;
+            transform: translate(180px) scale(3);
+        }
+    }
+    @keyframes ataca2 {
+        0% {
+            opacity: 1;
+            transform: translate(0);
+        }
+        
+        100% {
+            opacity: 1;
+            transform: translate(-200px) scale(3);
+        }
+    }
+    @keyframes aparecer1 {
+        0% {
+            transform: translateY(200px) translate(0,0);
+            opacity: 0;
+        }
+        100% {
+            transform: translateY(0) scale(3);
+            opacity: 1;
+        }
+    }
+    @keyframes aparecer2 {
+        0% {
+            transform: translateY(-350px);
+            opacity: 0;
+        }
+        100% {
+            transform: translateY(0) scale(3);
+            opacity: 1;
+
+        }
+    }    
+    @keyframes aparecermov1 {
+
+        0% {
+            transform: translate(100px) scale(3);
+            opacity: 1;
+
+        }
+        100% {
+            transform: translate(-100px) scale(3);
+            opacity: 1;
+        }
+    }
+    @keyframes aparecermov2 {
+        0% {
+            transform: translate(100px) scale(3);
+            opacity: 1;
+        }
+        100% {
+            transform: translate(-50px) scale(3);
+            opacity: 1;
+
+        }
+    }    
+    @keyframes mover1 {
+    
+        0% {
+            opacity: 0;
+            transform: translate(-150px) scale(4);
+        }
+        100% {
+            opacity: 1;
+            transform: translate(150PX) scale(5);
+        }
+        
+    }
+    @keyframes mover2 {
+        
+        0% {
+            opacity: 0;
+            transform: translate(150px) scale(-4, 4);
+        }
+        100% {
+            opacity: 1;
+            transform: translate(-150PX) scale(-5, 5);
+        }
+        
+    }
+    @keyframes mostrarmsj {
+        0% {
+            opacity: 0;
+            transform: translateY(0px);
+        }
+        85% {
+            opacity: 0;
+            transform: translateY(0px);
+        }
+        100% {
+            opacity: 1;
+            transform: translate(-80px, 10px);
+        }
+    }
+</style>
+<body>
+    <div class="padre">
+        <div class="p1"></div>
+        <div class="p2"></div>
+        <div class="g1"></div>
+        <div class="g2"></div>
+        <div class="msj">KICKBOXING</div>
+    </div>
+</body>
+</html>
